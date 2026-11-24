@@ -20,6 +20,10 @@ WEBSITE_S3BUCKET ?= ${SUPABASE_URL}/storage/v1/object/public/paver-outputs/Energ
 # The documents the pages link to sit beside it.
 WEBSITE_STORAGE ?= ${WEBSITE_S3BUCKET:H}
 
+# The countries the subscribe form lists; environments with their own
+# countries (supabase/seeds/) point this at their project's REST API.
+WEBSITE_WORLD ?= https://world.energyaccessexplorer.org
+
 # Storage rejects square brackets in object keys; originals stores this one
 # with parentheses instead. Elsewhere its name is left alone.
 .if ${WEBSITE_STORAGE:M*supabase.co*}
@@ -35,7 +39,7 @@ build: deps mustache
 	@ printf "%s" ${WEBSITE_S3BUCKET} > templates/s3bucket.mustache
 	@ printf "%s" ${WEBSITE_STORAGE} > templates/storage.mustache
 	@ printf '%s' "${WEBSITE_EAE_TWO_PAGER}" > templates/eae-two-pager.mustache
-	@ printf '{"url": "%s", "key": "%s"}' ${SUPABASE_URL} ${SUPABASE_ANON_KEY} > templates/supabase.mustache
+	@ printf '{"url": "%s", "key": "%s", "world": "%s"}' ${SUPABASE_URL} ${SUPABASE_ANON_KEY} ${WEBSITE_WORLD} > templates/supabase.mustache
 	@ ${BIN}/build
 
 mustache:

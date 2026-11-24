@@ -4,7 +4,7 @@ import modal from "/lib/modal.js";
 import { signup, error_message } from "./supabase.js";
 
 (async function() {
-	const world = "https://world.energyaccessexplorer.org";
+	const world = window.SUPABASE.world || "https://world.energyaccessexplorer.org";
 	const url = new URL(location);
 
 	const fields = [{
@@ -203,7 +203,7 @@ import { signup, error_message } from "./supabase.js";
 		return i;
 	});
 
-	fetch(world + '/countries?select=name')
+	fetch(world + '/countries?select=name', { "headers": { "apikey": window.SUPABASE.key } })
 		.then(r => r.json())
 		.then(countries => {
 			const dict = [];
