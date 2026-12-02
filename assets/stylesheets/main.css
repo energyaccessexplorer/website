@@ -5,37 +5,37 @@ main {
   line-height: 1.625;
 }
 
-section {
+main section {
   padding: 2em 4em;
   margin: auto;
   max-width: 72em;
 }
 
-section p,
-section ul,
-section figure {
+main section p,
+main section ul,
+main section figure {
   max-width: 42em;
 }
 
-section figure {
+main section figure {
   margin: auto;
 }
 
-section > div {
+main section > div {
   margin: auto;
 }
 
-section h2 {
+main section h2 {
   margin: auto 0;
   margin-top: 1em;
 }
 
-section.two-cols {
+main section.two-cols {
   display: flex;
   justify-content: space-between;
 }
 
-section.two-cols h2 {
+main section.two-cols h2 {
   flex: 1 1 0;
   white-space: nowrap;
   margin: unset;
@@ -43,15 +43,15 @@ section.two-cols h2 {
 }
 
 @media (max-width: 1080px) {
-  section {
+  main section {
     padding: 1em;
   }
 
-  section.two-cols {
+  main section.two-cols {
     display: block;
   }
 
-  section.two-cols h2 {
+  main section.two-cols h2 {
     max-width: unset;
   }
 }
