@@ -56,10 +56,21 @@ jobs:
       - name: Deploy the thing
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: --recursive --verbose
+          switches: -a --itemize-changes
           path: dist/
           remote_path: ${{ secrets.PR_DEPLOY_PATH }}/
           remote_host: ${{ secrets.PR_DEPLOY_HOST }}
           remote_port: ${{ secrets.PR_DEPLOY_PORT }}
           remote_user: ${{ secrets.PR_DEPLOY_USER }}
           remote_key:  ${{ secrets.PR_DEPLOY_KEY }}
+
+      # No --delete here: the ticket builds live beside these files.
+      - name: Verify the served build matches staging
+        run: |
+          for f in login/index.html javascripts/supabase.js; do
+            curl -fsS "https://test.energyaccessexplorer.org/$f?verify=$GITHUB_SHA" -o /tmp/served
+            cmp "dist/$f" /tmp/served || {
+              echo "::error::staging is not served: $f differs from the build"
+              exit 1
+            }
+          done
