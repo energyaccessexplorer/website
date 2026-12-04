@@ -1,12 +1,17 @@
-name: MAIN TEST DEPLOY
+# The test server's site root: staging is what test.energyaccessexplorer.org
+# serves. A ticket deploy writes its own directory beside it.
+name: STAGING TEST DEPLOY
 
 on:
   push:
-    branches: [ main ]
+    branches: [ staging ]
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
+
+    # The Supabase project this branch builds against.
+    environment: staging
 
     steps:
       - uses: actions/checkout@v4
@@ -19,11 +24,20 @@ jobs:
         run: |
           sudo apt-get install -y bmake curl
 
+      - name: Check the staging environment
+        run: |
+          test -n "${{ vars.SUPABASE_URL }}" && test -n "${{ vars.SUPABASE_ANON_KEY }}" || {
+            echo "::error::the staging environment needs the variables SUPABASE_URL and SUPABASE_ANON_KEY"
+            exit 1
+          }
+
       - name: Build .env
         run: |
           cat <<- EOF >.env
           	WEBSITE_DEST = ${{ secrets.PR_DEPLOY_PATH }}
           	WEBSITE_S3BUCKET = ${{ vars.WEBSITE_S3BUCKET }}
+          	SUPABASE_URL = "${{ vars.SUPABASE_URL }}"
+          	SUPABASE_ANON_KEY = "${{ vars.SUPABASE_ANON_KEY }}"
           EOF
 
       - name: Build the thing
