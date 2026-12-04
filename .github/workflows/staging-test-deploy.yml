@@ -51,14 +51,14 @@ jobs:
           username: ${{ secrets.PR_DEPLOY_USER }}
           port:     ${{ secrets.PR_DEPLOY_PORT }}
           key:      ${{ secrets.PR_DEPLOY_KEY }}
-          script:   mkdir -p ${{ secrets.PR_DEPLOY_PATH }}
+          script:   mkdir -p ${{ secrets.PR_DEPLOY_PATH }}/trunk
 
       - name: Deploy the thing
         uses: burnett01/rsync-deployments@7.0.1
         with:
           switches: -a --itemize-changes
           path: dist/
-          remote_path: ${{ secrets.PR_DEPLOY_PATH }}/
+          remote_path: ${{ secrets.PR_DEPLOY_PATH }}/trunk/
           remote_host: ${{ secrets.PR_DEPLOY_HOST }}
           remote_port: ${{ secrets.PR_DEPLOY_PORT }}
           remote_user: ${{ secrets.PR_DEPLOY_USER }}
