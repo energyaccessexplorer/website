@@ -115,6 +115,10 @@ export function recover(email) {
 	return call(`/recover?redirect_to=${to}`, { "body": { email } });
 };
 
+export function verify(type, token_hash) {
+	return call('/verify', { "body": { type, token_hash } });
+};
+
 export function set_password(token, password) {
 	return call('/user', { "method": 'PUT', "body": { password }, token });
 };

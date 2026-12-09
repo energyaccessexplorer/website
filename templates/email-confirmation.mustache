@@ -15,12 +15,13 @@
     text-align: center;
   }
 
-  p {
+  main > p {
     margin: auto;
     padding: 4em;
     display: none;
   }
 
+  #verify-link,
   #reset-password {
     display: none;
   }
@@ -32,20 +33,28 @@
 
 <p>Email confirmed. Lets set your password.</p>
 
+<section id="verify-link">
+  <form>
+    <p>Continue to confirm your email</p>
+
+    <button type="submit">Continue</button>
+  </form>
+</section>
+
 {{> password-reset-reset-password}}
 
 <script type="module">
-  import { token, type, reset_password_form } from "{{> base}}/javascripts/password-form.js";
+  import { type, session, reset_password_form } from "{{> base}}/javascripts/password-form.js";
 
   const p = document.querySelector('main > p');
 
-  // GoTrue's confirmation link redirects here with the new session in the
-  // fragment, the same shape the recovery link uses.
+  const { token, error } = await session();
+
   if (token && type === 'signup')
-    reset_password_form();
+    reset_password_form(token);
 
   else
-    p.innerText = "This confirmation link is no longer valid. Try logging in.";
+    p.innerText = `${error || "This confirmation link is no longer valid"}. Try logging in.`;
 
   p.style.display = 'block';
 </script>

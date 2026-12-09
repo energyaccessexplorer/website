@@ -1,16 +1,16 @@
-// Talks to Supabase Auth's recovery flow. The redirect from /recover puts the
-// recovery token in the URL fragment (#access_token=...&type=recovery), which
-// is what decides between asking for an email and asking for a new password.
+// Talks to Supabase Auth's recovery flow. The emailed link carries a
+// token_hash in the URL fragment (#token_hash=...&type=recovery), which is
+// what decides between asking for an email and asking for a new password.
 import { recover } from './supabase.js';
 
 import {
-	token,
 	type,
+	session,
 	reset_password_form,
 	status,
 } from './password-form.js';
 
-function request() {
+function request(error) {
 	const url = new URL(location);
 	const email = url.searchParams.get('email');
 
@@ -28,6 +28,9 @@ function request() {
 		recover(ei.value).then(r => status.call(this, r));
 	};
 
+	if (error)
+		document.querySelector('#message').innerText = `${error}. Enter your email to get a new link`;
+
 	if (email) {
 		document.querySelector('[name=email]').value = email;
 
@@ -36,5 +39,7 @@ function request() {
 	}
 };
 
-if (token && type === 'recovery') reset_password_form();
-else request();
+const { token, error } = await session();
+
+if (token && type === 'recovery') reset_password_form(token);
+else request(error);
