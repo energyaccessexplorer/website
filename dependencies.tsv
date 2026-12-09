@@ -1,6 +1,8 @@
 fonts/lato.woff2	https://fonts.gstatic.com/s/lato/v14/S6uyw4BMUTPHjx4wXg.woff2
 fonts/lato-light.woff2	https://fonts.gstatic.com/s/lato/v14/S6u9w4BMUTPHh7USSwiPGQ.woff2
 fonts/lato-bold.woff2	https://fonts.gstatic.com/s/lato/v14/S6u9w4BMUTPHh6UVSwiPGQ.woff2
+fonts/roboto-condensed.woff2	https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19K7DQk6YvM.woff2
+fonts/roboto-condensed-italic.woff2	https://fonts.gstatic.com/s/robotocondensed/v31/ieVW2ZhZI2eCN5jzbjEETS9weq8-19ehAyvMum7nfDB64RgK1X5pLPaPz7se4Q.woff2
 cookie-notice.js	https://raw.githubusercontent.com/AOEpeople/cookie-notice/master/dist/cookie.notice.min.js
 flash.js	https://gitlab.com/noop.nu/web-toolbelt/-/raw/main/flash.js
 modal.js	https://gitlab.com/noop.nu/web-toolbelt/-/raw/main/modal.js
