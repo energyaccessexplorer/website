@@ -11,9 +11,11 @@ default: build
 # SUPABASE_ANON_KEY = sb_publishable_...
 #
 # Supabase Auth, read by assets/javascripts/supabase.js. The key is public by
-# design; the dev-server rewrites both values to the local gateway in local builds.
-SUPABASE_URL ?= https://fjuzeptiewrqfxunivnu.supabase.co
-SUPABASE_ANON_KEY ?= sb_publishable_fyBFmd4Q_XsbecX6_9-h_w_1_EQz0lF
+# design. CI supplies both from variables; local builds set them in .env or the environment.
+SUPABASE_URL ?=
+SUPABASE_ANON_KEY ?=
+SUPABASE_URL := ${SUPABASE_URL:S/"//g}
+SUPABASE_ANON_KEY := ${SUPABASE_ANON_KEY:S/"//g}
 
 # migrate-infra's originals step copies these under the same keys.
 WEBSITE_S3BUCKET ?= ${SUPABASE_URL}/storage/v1/object/public/paver-outputs/EnergyAccess/website
@@ -35,7 +37,10 @@ WEBSITE_EAE_TWO_PAGER = ${WEBSITE_STORAGE}/Documents/EAE 2 pager [Revised].pdf
 BIN = ./bin
 DIST = ./dist
 
-build: deps mustache
+check-supabase:
+	@ test -n "${SUPABASE_URL}" && test -n "${SUPABASE_ANON_KEY}" || { echo "SUPABASE_URL and SUPABASE_ANON_KEY must be set in .env or CI variables" >&2; exit 1; }
+
+build: check-supabase deps mustache
 	@ printf "%s" ${WEBSITE_S3BUCKET} > templates/s3bucket.mustache
 	@ printf "%s" ${WEBSITE_STORAGE} > templates/storage.mustache
 	@ printf '%s' "${WEBSITE_EAE_TWO_PAGER}" > templates/eae-two-pager.mustache
@@ -72,4 +77,4 @@ sync:
 
 deploy: build sync
 
-.PHONY: build deps
+.PHONY: build check-supabase deps
