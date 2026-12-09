@@ -58,10 +58,28 @@ export function clear() {
 	window.dispatchEvent(new Event('session-cleared'));
 };
 
+// Auth writes its emails in user_metadata.locale, so the account follows the
+// language the site is read in.
+function locale_data() {
+	return window.LOCALE ? { "locale": window.LOCALE } : {};
+};
+
+function remember_locale(session) {
+	const data = locale_data();
+
+	if (!data.locale || session.user?.user_metadata?.locale === data.locale)
+		return Promise.resolve(null);
+
+	return call('/user', { "method": 'PUT', "body": { data }, "token": session.access_token });
+};
+
 export function signin(email, password) {
 	return call('/token?grant_type=password', { "body": { email, password } })
-		.then(r => {
-			if (r.ok) store(r.body);
+		.then(async r => {
+			if (r.ok) {
+				store(r.body);
+				await remember_locale(r.body);
+			}
 
 			return r;
 		});
@@ -106,7 +124,7 @@ export function site_root() {
 export function signup(email, password, data) {
 	const to = encodeURIComponent(site_root() + 'email-confirmation/');
 
-	return call(`/signup?redirect_to=${to}`, { "body": { email, password, data } });
+	return call(`/signup?redirect_to=${to}`, { "body": { email, password, "data": { ...data, ...locale_data() } } });
 };
 
 export function recover(email) {
@@ -120,5 +138,5 @@ export function verify(type, token_hash) {
 };
 
 export function set_password(token, password) {
-	return call('/user', { "method": 'PUT', "body": { password }, token });
+	return call('/user', { "method": 'PUT', "body": { password, "data": locale_data() }, token });
 };
