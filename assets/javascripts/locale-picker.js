@@ -131,6 +131,16 @@
 		return map;
 	}
 
+	// Auth writes its emails in the account's locale. The picker is a classic
+	// script, so the session code is loaded only when there is a session.
+	function saveLocale(code) {
+		if (!localStorage.getItem('token')) return;
+
+		import(`${window.BASE}/javascripts/supabase.js`)
+			.then(m => m.save_locale(code))
+			.catch(err => console.error(err));
+	}
+
 	function renderPicker(current, onSelect) {
 		const nav = document.querySelector('nav');
 		if (!nav) return;
@@ -202,7 +212,10 @@
 
 		applyLocaleFn = applyLocale;
 
-		renderPicker(initial, applyLocale);
+		renderPicker(initial, code => {
+			applyLocale(code);
+			saveLocale(code);
+		});
 		applyLocale(initial);
 
 		withTransifex(live => {

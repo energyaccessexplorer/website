@@ -70,7 +70,7 @@ function remember_locale(session) {
 	if (!data.locale || session.user?.user_metadata?.locale === data.locale)
 		return Promise.resolve(null);
 
-	return call('/user', { "method": 'PUT', "body": { data }, "token": session.access_token });
+	return save_locale(data.locale);
 };
 
 export function signin(email, password) {
@@ -103,6 +103,18 @@ export function renew() {
 			.finally(_ => { pending = null; });
 
 	return pending;
+};
+
+export function save_locale(locale) {
+	const token = localStorage.getItem(ACCESS_KEY);
+
+	if (!token) return Promise.resolve(null);
+
+	const put = t => call('/user', { "method": 'PUT', "body": { "data": { locale } }, "token": t });
+
+	// Auth answers an expired token with 403 bad_jwt.
+	return put(token)
+		.then(r => r.body.error_code !== 'bad_jwt' ? r : renew().then(n => n.ok ? put(n.body.access_token) : n));
 };
 
 export function signout() {
