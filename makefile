@@ -55,7 +55,6 @@ clean:
 	@ rm -rf assets/lib ${DIST}
 
 deps:
-	@ mkdir -p assets/lib/fonts
 	@ DEST=assets/lib ${BIN}/deps
 
 sync:
@@ -68,12 +67,6 @@ sync:
 		--copy-links \
 		${DIST}/ \
 		${SSH_USER}@${SSH_HOST}:${WEBSITE_DEST}
-
-	@ rsync -OPrv \
-		--checksum \
-		--copy-links \
-		${DIST}/lib/fonts/ \
-		${SSH_USER}@${SSH_HOST}:/var/www/html/fonts/
 
 deploy: build sync
 

@@ -3,8 +3,12 @@
 This repository contains a very traditional template/view way of building our
 website.
 
-Some of the stylesheets in this repository are used by the
-[tool](https://github.com/energyaccessexplorer/tool).
+Presentation assets shared with the tool, admin and account pages — the EAE
+logos, Lato, `style.css`, `nav.css`, `thumbnails.css`, `nav.js`, the locale
+picker and the web-toolbelt modules — are not here: they live in the monorepo's
+`common/` and are served at `/common/assets/…`. Template links use that path.
+What remains under `assets/` is this site's own: page CSS, the account and
+subscribe scripts, and its images.
 
 ## Requirements
 

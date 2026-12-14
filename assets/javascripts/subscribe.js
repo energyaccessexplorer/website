@@ -1,5 +1,5 @@
-import selectlist from "/tool/lib/selectlist.js";
-import modal from "/lib/modal.js";
+import selectlist from "/common/assets/lib/selectlist.js";
+import modal from "/common/assets/lib/modal.js";
 
 import { signup, error_message } from "./supabase.js";
 
