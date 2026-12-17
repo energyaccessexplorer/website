@@ -1,9 +1,15 @@
-import selectlist from "/common/assets/lib/selectlist.js";
-import modal from "/common/assets/lib/modal.js";
+import common_assets from "./common-assets.js";
 
 import { signup, error_message } from "./supabase.js";
 
 (async function() {
+	const [
+		{ default: selectlist },
+		{ default: modal },
+	] = await Promise.all([
+		import(`${common_assets}/lib/selectlist.js`),
+		import(`${common_assets}/lib/modal.js`),
+	]);
 	const world = window.SUPABASE.world || "https://world.energyaccessexplorer.org";
 	const url = new URL(location);
 

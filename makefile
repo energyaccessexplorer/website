@@ -5,6 +5,8 @@ default: build
 # WEBSITE_S3BUCKET = https://bucket.s3.amazonws.com/path
 #   (the pages' images; defaults to the project's Storage)
 # WEBSITE_DEST = /var/www/path
+# COMMON_ASSETS = /common/assets
+#   (the URL prefix shared presentation assets are served from)
 # SSH_USER = www
 # SSH_HOST = srv.example.org
 # SUPABASE_URL = https://ref.supabase.co
@@ -12,6 +14,7 @@ default: build
 #
 # Supabase Auth, read by assets/javascripts/supabase.js. The key is public by
 # design. CI supplies both from variables; local builds set them in .env or the environment.
+COMMON_ASSETS ?= /common/assets
 SUPABASE_URL ?=
 SUPABASE_ANON_KEY ?=
 SUPABASE_URL := ${SUPABASE_URL:S/"//g}
@@ -41,6 +44,8 @@ check-supabase:
 	@ test -n "${SUPABASE_URL}" && test -n "${SUPABASE_ANON_KEY}" || { echo "SUPABASE_URL and SUPABASE_ANON_KEY must be set in .env or CI variables" >&2; exit 1; }
 
 build: check-supabase deps mustache
+	@ printf "%s" ${COMMON_ASSETS} > templates/common-assets.mustache
+	@ printf 'export default "%s";\n' ${COMMON_ASSETS} > assets/javascripts/common-assets.js
 	@ printf "%s" ${WEBSITE_S3BUCKET} > templates/s3bucket.mustache
 	@ printf "%s" ${WEBSITE_STORAGE} > templates/storage.mustache
 	@ printf '%s' "${WEBSITE_EAE_TWO_PAGER}" > templates/eae-two-pager.mustache
