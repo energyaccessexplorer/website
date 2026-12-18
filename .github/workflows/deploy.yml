@@ -30,6 +30,7 @@ jobs:
         run: |
           cat <<- EOF >.env
           	WEBSITE_S3BUCKET = ${{ vars.WEBSITE_S3BUCKET }}
+           COMMON_ASSETS = ${{ vars.WEBSITE_COMMON_ASSETS_PRODUCTION }}
           	SSH_USER = ${{ secrets.DEPLOY_USER }}
           	SSH_HOST = ${{ secrets.DEPLOY_HOST }}
           	WEBSITE_DEST = ${{ secrets.DEPLOY_PATH }}

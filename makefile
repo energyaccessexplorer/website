@@ -6,7 +6,11 @@ default: build
 # WEBSITE_DEST = /var/www/path
 # SSH_USER = www
 # SSH_HOST = srv.example.org
+# COMMON_ASSETS = /common/assets
+#   (URL prefix shared presentation assets are served from; empty uses the
+#    bundled legacy copies under assets/)
 #
+COMMON_ASSETS ?=
 BIN = ./bin
 DIST = ./dist
 
@@ -15,6 +19,7 @@ build: deps mustache
 .error "WEBSITE_S3BUCKET command is not defined. Hej då."
 .endif
 
+	@ printf "%s" ${COMMON_ASSETS} > templates/common-assets.mustache
 	@ printf "%s" ${WEBSITE_S3BUCKET} > templates/s3bucket.mustache
 	@ ${BIN}/build
 

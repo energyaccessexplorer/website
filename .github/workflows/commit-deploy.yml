@@ -53,6 +53,7 @@ jobs:
           cat <<- EOF >.env
           	WEBSITE_DEST = ${{ secrets.PR_DEPLOY_PATH }}
           	WEBSITE_S3BUCKET = ${{ vars.WEBSITE_S3BUCKET }}
+           COMMON_ASSETS = ${{ vars.WEBSITE_COMMON_ASSETS_STAGING }}
           EOF
 
       - name: Build the thing

@@ -22,6 +22,11 @@ and run: (`bmake` in Linux)
 
 **Important:** Do not add images/binary files to this repository. (no non-code, ok?)
 
+Shared presentation assets (logos, shared stylesheets and scripts) are served
+from the monorepo's common assets. Set `COMMON_ASSETS` in `.env` to their URL
+prefix (for example `https://<env-origin>/common/assets`) to load them from
+there; leave it empty to fall back to the bundled copies under `assets/`.
+
 ## License
 
 This project is licensed under MIT. Additionally, you must read the
